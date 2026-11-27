@@ -1,0 +1,38 @@
+### Ansible service config
+- name: Create user ansible
+  tags: always
+  ansible.builtin.user:
+    name: ansible
+    shell: /bin/bash
+    groups: root
+    uid: 789
+
+- name: Create custom ansible group id
+  ansible.builtin.group:
+    name: ansible
+    gid: 789
+
+- name: Set ownership on ansible home
+  ansible.builtin.file:
+    path: /home/ansible
+    state: directory
+    owner: ansible
+    group: ansible
+    recurse: true
+
+- name: Add sudoers file for ansible
+  tags: always
+  ansible.builtin.copy:
+    src: sudoer_ansible
+    dest: /etc/sudoers.d/ansible
+    owner: root
+    group: root
+    mode: 0440
+
+- name: Add authorized key for ansible
+  tags: always
+  ansible.builtin.authorized_key:
+    user: ansible
+    key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKFM7jdkwWE920yK2+lGHfQnYisSxKfSkSxpLKpPM7mb bjh-ansible"
+  no_log: true
+
