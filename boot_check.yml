@@ -18,7 +18,7 @@
     ansible.builtin.reboot:
     when:
       - ansible_date_time.hour | int >= 2
-      - ansible_date_time.hour | int <= 10
+      - ansible_date_time.hour | int <= 6
       - ansible_facts['os_family'] == "Debian"
       - reboot_file.stat.exists
 
