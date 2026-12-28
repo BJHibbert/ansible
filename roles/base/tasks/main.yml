@@ -19,3 +19,19 @@
     state: latest
   when: ansible_facts['os_family'] == "Debian"
 
+- name: Add fastfetch to .bashrc if not already present
+  ansible.builtin.lineinfile:
+    path: /home/bjhibbert/.bashrc
+    line: "fastfetch"
+    regexp: 'fastfetch'     # matches any existing fastfetch line
+    insertafter: EOF         # appends at end if no match found
+    backup: yes              # optional safety net
+
+- name: Add fastfetch to root .bashrc if not already present
+  ansible.builtin.lineinfile:
+    path: /root/.bashrc
+    line: "fastfetch"
+    regexp: 'fastfetch'     # matches any existing fastfetch line
+    insertafter: EOF         # appends at end if no match found
+    backup: yes              # optional safety net
+
