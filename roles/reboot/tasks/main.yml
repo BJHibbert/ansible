@@ -1,0 +1,14 @@
+- name: Check if reboot needed (Debian)
+  ansible.builtin.stat:
+    path: /var/run/reboot-required
+  register: reboot_file
+  when: ansible_facts['os_family'] == "Debian"
+
+- name: Reboot (Debian)
+  ansible.builtin.reboot:
+  when:
+    - ansible_date_time.hour | int >= 2
+    - ansible_date_time.hour | int <= 6
+    - ansible_facts['os_family'] == "Debian"
+    - reboot_file.stat.exists
+
