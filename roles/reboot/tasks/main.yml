@@ -1,14 +1,29 @@
-- name: Check if reboot needed (Debian)
+- name: Checking for reboot-required (Debian)
   ansible.builtin.stat:
     path: /var/run/reboot-required
   register: reboot_file
   when: ansible_facts['os_family'] == "Debian"
 
-- name: Reboot (Debian)
+- name: Reboot if reboot-required during time window (Debian)
   ansible.builtin.reboot:
   when:
     - ansible_date_time.hour | int >= 2
-    - ansible_date_time.hour | int <= 6
+    - ansible_date_time.hour | int <= 16
     - ansible_facts['os_family'] == "Debian"
     - reboot_file.stat.exists
+
+- name: Checking for needs-restarting (Fedora)
+  ansible.builtin.command: needs-restarting -r
+  register: reboot_check
+  failed_when: false
+  changed_when: false
+  when: ansible_facts['os_family'] == "RedHat"
+
+- name: Reboot if reboot-required during time window (Fedora)
+  ansible.builtin.reboot:
+  when:
+    - ansible_date_time.hour | int >= 2
+    - ansible_date_time.hour | int <= 16
+    - ansible_facts['os_family'] == "RedHat"
+    - reboot_check.rc == 1
 
