@@ -38,7 +38,7 @@
       name: cinnamon
     when: cinnamon_stat.stat.exists
 
-- hosts: proxmox
+- hosts: all:!anshost
   serial: 1 # one host at a time
   become: true
   roles:

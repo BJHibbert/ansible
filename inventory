@@ -1,7 +1,8 @@
-bjh-linuxdt
 bjh-linuxlt
-
 #fedorac
+
+[anshost]
+bjh-linuxdt
 
 [proxmox]
 PveLab
